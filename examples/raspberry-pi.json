@@ -1,0 +1,29 @@
+{
+  "camera": {
+    "id": 0,
+    "use_picamera": true,
+    "fps": 25,
+    "calibration_filepath": "../../calibration_results/pi_camera_calibration.yaml",
+    "gz_simulation": {
+      "topic_name": "/unused/camera/image"
+    }
+  },
+  "vision": {
+    "targeted_marker": {
+      "length": 0.896,
+      "id": 29,
+      "aruco_dictionary": 16
+    }
+  },
+  "streaming": {
+    "port": 8085,
+    "data": { "dps": 5 },
+    "video": { "fps": 15 }
+  },
+  "drone_connection": {
+    "use_serial": true,
+    "address": "/dev/serial0",
+    "port": null,
+    "baud_rate": 921600
+  }
+}
