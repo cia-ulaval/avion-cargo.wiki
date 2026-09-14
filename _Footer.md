@@ -14,3 +14,9 @@
   <a href="https://github.com/cia-ulaval">
     <img src="assets/img/CIA_LOGO.webp" alt="Project logo" width="140" height="140">
   </a>
+  
+  <a href="https://www.facebook.com/ULavalCargo/">
+    <img src="assets/img/ula_cropped.png" alt="Project logo" width="140" height="140">
+  </a>
+  
+</div>
