@@ -1,10 +1,10 @@
 > Équipe Avion Cargo  
 > Club d'intelligence artificielle
 >
-> Département de génie mécanique et génie industriel
-> Département d'informatique et de génie logiciel
-> Faculté des sciences et de génie
-> Université Laval
+> Département de génie mécanique et génie industriel  
+> Département d'informatique et de génie logiciel  
+> Faculté des sciences et de génie    
+> Université Laval  
 >
 > Hiver 2026
 
