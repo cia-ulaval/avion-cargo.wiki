@@ -1,55 +1,39 @@
-<div align="center" style="margin: 3rem 0 1rem 0">
-  <a href="./">
-    <img src="assets/img/landing.png" alt="Project logo" width="140" height="140">
-  </a>
-
-  <h1 align="center">
-    AvionCargo $\color{#4db7ff}{\text{AUTOLANDER}}$
-  </h1>
+<div align="center">
+  <img src="assets/img/landing.png" alt="Logo Autolander" width="140" height="140">
+  <h1>AvionCargo — Autolander</h1>
 </div>
 
+## Bienvenue
 
-## C'est quoi Autolander et à quoi ça sert ?
+Autolander aide un drone à repérer une cible d’atterrissage au sol. Une caméra observe un marqueur ArUco, le logiciel estime sa position, puis transmet cette mesure au contrôleur de vol. Le contrôleur peut alors l’utiliser pour guider l’atterrissage.
 
-Autolander est un logiciel de vision numérique embarqué permettant un drone d'à atterrir avec précision sur une cible au sol: un marqueur ArUco. Il est développé pour la mission Advanced de la compétition internationale d'aéronautique [SAE Aero Design](https://www.saeaerodesign.com/).
+Le projet réunit le Club d’intelligence artificielle et l’équipe AvionCargo de l’Université Laval. Ce wiki s’adresse aux personnes qui veulent installer Autolander, le découvrir en simulation, préparer le matériel ou comprendre le code. Les termes techniques sont expliqués dans les [Annexes](Annexes).
 
-Le développement d' Autolander réunit le [Club d'intelligence artificielle (CIA)](https://cia.ift.ulaval.ca/) et l'équipe [AvionCargo](https://www.facebook.com/ULavalCargo/) de l'Université Laval. 
+## Par où commencer ?
 
-Ce wiki explique comment installer, configurer et utiliser Autolander, des premiers essais sur ordinateur à son utilisation sur le drone.
+| Vous voulez… | Page à consulter |
+| --- | --- |
+| Préparer l’ordinateur et installer les dépendances | [Installation](Installation) |
+| Faire des essais sur ordinateur, avec une webcam ou Gazebo | [Simulation](Simulation) |
+| Comprendre la calibration et calibrer votre caméra | [Calibration de la caméra](Calibration-camera) |
+| Relier le Raspberry Pi au contrôleur, démarrer par SSH et suivre un essai | [Utilisation réelle](Utilisation-reelle) |
+| Retrouver les points à vérifier avant et pendant l’utilisation | [Résumé](Resume) |
+| Comprendre les dossiers et le fonctionnement du logiciel | [Structure du projet](Structure-du-projet) |
+| Chercher un terme, un dictionnaire ArUco, un réglage ou une documentation | [Annexes](Annexes) |
 
+Pour une première prise en main, commencez par l’installation, puis par l’essai webcam et contrôleur simulé. Passez ensuite à la préparation du Raspberry Pi et aux essais au banc. Le résumé sert de rappel une fois ces étapes comprises.
 
-## Comment ça fonctionne ?
-
-Autolander s'exécute sur un ordinateur compagnon ayant une caméra et connecté au contrôleur de vol du drone. À partir des images, le logiciel repère le marqueur ArUco désigné comme cible. La calibration de la caméra et la taille connue du marqueur lui permettent ensuite d'estimer où se trouve la cible en trois dimensions, par rapport à la caméra.
-
-Le logiciel convertit cette position dans le repère du drone, puis l'envoie au contrôleur de vol grâce au protocole [MAVLink](https://mavlink.io/en/). Le contrôleur peut, ainsi, utiliser ces informations pour guider le drone vers la cible pendant la descente. 
-
-> :warning: À l'état actuel du projet, c'est au pilote ou au contrôleur de vol que revient la responsabilité de lancer l’atterrissage du drone.
-
-Pour suivre ce qui se passe, Autolander fournit une [interface web](Interface-web.md) affichant les images de la caméra, le marqueur détecté et la télémétrie dans un navigateur web. L'ordinateur servant à visionner ces donnée, doit être connecté sur le même réseau que l'ordinateur compagnon (celui embarqué et sur lequel roule Autolander).
-
-Le même principe s'applique en simulation. Gazebo fournit les images d'une caméra simulée, ROS 2 les achemine vers Autolander, et ArduPilot SITL joue le rôle du contrôleur de vol.
+## Comment les éléments travaillent ensemble
 
 ```mermaid
 flowchart LR
-    R[Caméra embarquée] --> V[Autolander : détection du marqueur et estimation de sa position]
-    G[Gazebo] --> B[Pont ROS 2]
-    B --> V
-    V -->|Position de la cible via MAVLink| F[Contrôleur de vol réel ou simulé]
-    F -->|Télémétrie MAVLink| V
-    V -->|Vidéo et télémétrie WebRTC| N[Navigateur]
+    C[Caméra réelle ou simulée] --> A[Autolander]
+    A -->|Position de la cible par MAVLink| F[Contrôleur de vol réel ou simulé]
+    F -->|Télémétrie| A
+    A -->|Vidéo et données| N[Navigateur au sol]
+    P[Pilote ou mission du contrôleur] -->|Commandes de vol| F
 ```
 
-## De quoi a-t-on besoin pour que ça marche ?
+Autolander détecte la cible et en publie la position. Le pilote ou la mission du contrôleur de vol choisit les modes et déclenche l’atterrissage. Dans le navigateur, les boutons **Start stream** et **Stop stream** servent à ouvrir ou fermer la visualisation ; ils ne commandent pas le drone.
 
-Pour commencer, il vous faut un ordinateur avec Python 3.11, 3.12 ou 3.13, Poetry et les dépendances du projet. Un poste de travail convient aux essais ; sur le drone, ce rôle revient à l'ordinateur compagnon, par exemple un Raspberry Pi. Le guide d'[installation](Installation.md) vous accompagne dans la préparation de cet environnement.
-
-La détection demande une caméra compatible avec OpenCV ou Picamera2 et un marqueur ArUco placé dans la zone d'atterrissage. Sur le drone, la caméra est fixée à l'appareil et orientée vers le sol. Son [fichier de calibration](Calibration-camera.md) doit correspondre à la résolution utilisée. Pour indiquer au logiciel quelle cible chercher, renseignez l'identifiant du marqueur, son dictionnaire et la longueur de son côté dans la [configuration](Configuration.md).
-
-Le contrôleur de vol doit pouvoir utiliser les messages d'atterrissage de précision MAVLink et communiquer avec l'ordinateur compagnon par une liaison série ou UDP. Le guide [MAVLink et ArduPilot](MAVLink-ArduPilot.md) présente les réglages pour ArduCopter, dont ceux liés à la position et à l'orientation de la caméra. Avec un autre firmware, comme QuadPlane pour un avion VTOL, ces réglages doivent être adaptés.
-
-Les réglages de la caméra, de la cible, de la connexion au contrôleur et de l'interface web sont réunis dans le fichier de configuration. Pour consulter la vidéo et la télémétrie, utilisez un navigateur compatible avec WebRTC et ayant accès à l'ordinateur qui exécute Autolander. Le guide d'[utilisation réelle](Utilisation-reelle.md) détaille la préparation du montage et les premiers essais au banc.
-
-Vous pouvez aussi commencer sur ordinateur avec une webcam, un marqueur physique et ArduPilot SITL pour simuler le contrôleur de vol. Pour une [simulation complète](Simulation.md), ajoutez Gazebo, son plugin ArduPilot, ROS 2 et le pont d'images `ros_gz_bridge`. Il faut alors préparer une scène avec un appareil, une caméra simulée et un marqueur ArUco, ainsi qu'une calibration adaptée à cette caméra.
-
-Si l'installation, la détection ou la connexion au contrôleur pose problème, la page [Dépannage](Depannage.md) rassemble les problèmes connus et les vérifications à effectuer.
+L’environnement de travail actuel est **Ubuntu**. Le système visé à bord est **Raspberry Pi OS**. Les problèmes éventuels d’installation sous Windows ne sont pas connus à ce stade : aucune procédure Windows n’est validée dans ce wiki. Les essais en simulation et les vérifications logicielles ne remplacent pas les essais sur le montage réel.

@@ -1,120 +1,137 @@
 # Calibration de la caméra
 
-[Accueil](Home.md) · [Configuration](Configuration.md) · [Utilisation réelle](Utilisation-reelle.md)
+La calibration apprend au logiciel comment votre caméra forme une image. Elle permet notamment de tenir compte de la focale et de la déformation due à l’objectif. AUTOLANDER combine ces informations avec la taille réelle du marqueur pour estimer sa position en mètres.
 
-## Pourquoi calibrer ?
+Faites cette opération avant la première utilisation, puis à nouveau si vous changez la caméra, l’objectif, la mise au point ou le cadrage. Gardez la même configuration optique pour la calibration et les essais. Une calibration trouvée dans le dépôt sert d’exemple : elle ne remplace pas celle de votre caméra.
 
-La calibration fournit la matrice intrinsèque `K`, les coefficients de distorsion et la résolution de référence. L’[estimateur de pose](../src/infrastructure/vision/opencv_pose_estimator.py) les utilise avec la longueur réelle du marqueur pour calculer une translation en mètres.
+## 1. Préparer la caméra et le poste de travail
 
-Conserver le même ensemble caméra, objectif, mise au point, cadrage et résolution entre calibration et utilisation. Après un changement optique ou de mode de capture, vérifier à nouveau la calibration. Le YAML fourni concerne une configuration particulière ; son nom ne signifie pas qu’il convient à toutes les caméras Raspberry Pi.
+Terminez d’abord l’[installation du projet](Installation). Il vous faut une caméra fonctionnelle, une imprimante, une règle précise et un support rigide pour la mire. Cette procédure fonctionne avec une webcam prise en charge par OpenCV ou, sur Raspberry Pi, une caméra prise en charge par Picamera2.
 
-## Dictionnaires et limitation actuelle
+Le programme ouvre une fenêtre et attend des touches du clavier. Lancez-le depuis un bureau graphique ; sur le Pi, prévoyez un écran et un clavier ou une session graphique distante fonctionnelle. Une connexion SSH en mode texte suffit pour faire tourner AUTOLANDER, mais pas pour cette collecte interactive.
 
-La CLI affiche `-d 16` par défaut et annonce une plage `0..16`. Pourtant, le [moteur de calibration](../src/infrastructure/vision/opencv_gridboard_calibration_engine.py) utilise la [table interne](../src/utils/common/aruco_dico_id_to_name.py) suivante, différente des constantes OpenCV que le collecteur emploie directement :
+Depuis le dossier du projet, vérifiez que la commande est disponible :
 
-| `-d` | Dictionnaire du collecteur d’images | Dictionnaire du moteur de calibration |
-| --- | --- | --- |
-| 0 | `DICT_4X4_50` | `DICT_4X4_50` |
-| 1 | `DICT_4X4_100` | `DICT_5X5_50` |
-| 2 | `DICT_4X4_250` | `DICT_6X6_50` |
-| 3 | `DICT_4X4_1000` | `DICT_7X7_50` |
-| 4 | `DICT_5X5_50` | `DICT_ARUCO_ORIGINAL` |
-| 5 à 16 | Constante OpenCV correspondante | Rejet à la construction du moteur |
+```bash
+cd ~/autolander
+poetry run calibrate_camera --help
+```
 
-**Utiliser explicitement `-d 0` avec une mire `DICT_4X4_50` pour le parcours actuel.** La valeur par défaut `16` provoque un `ValueError`. Changer seulement le motif imprimé ne résout pas la divergence pour les valeurs 1 à 4.
+Pour une caméra Pi, vous pouvez aussi vérifier sa détection après l’installation de Picamera2 et de ses dépendances système :
 
-Le dictionnaire de la mire de calibration peut être différent de celui du marqueur d’atterrissage : les paramètres intrinsèques caractérisent la caméra. Une calibration obtenue avec une mire `DICT_4X4_50` peut donc servir au suivi d’une cible `DICT_ARUCO_ORIGINAL`.
+```bash
+poetry run python -c 'from picamera2 import Picamera2; print(Picamera2.global_camera_info())'
+```
 
-## Préparer une mire
+Installez la caméra dans des conditions proches de l’utilisation prévue. Évitez de modifier sa mise au point entre la collecte et les essais. La commande actuelle ne propose pas de réglage de mise au point : si votre caméra possède un autofocus, vérifiez comment le maintenir stable avec ses outils de configuration.
 
-Le programme attend une **GridBoard ArUco**, avec le nombre de colonnes/lignes, le côté des marqueurs et leur espacement. Un seul grand marqueur d’atterrissage ne remplace pas cette mire.
+## 2. Créer et imprimer la mire
 
-Exemple de génération pour quatre colonnes, cinq lignes, des marqueurs de 30 mm et des espacements de 10 mm :
+La mire attendue est une **GridBoard ArUco** : une grille de petits marqueurs dont on connaît les dimensions et l’espacement. Le grand marqueur posé au sol pour l’atterrissage sert à une autre étape. Le principe de la calibration avec cette grille est décrit dans la [documentation OpenCV](https://docs.opencv.org/4.x/da/d13/tutorial_aruco_calibration.html).
+
+Voici une mire de **4 colonnes et 5 lignes**, avec des marqueurs de **30 mm** séparés par **10 mm**. Elle utilise le dictionnaire `DICT_ARUCO_ORIGINAL`, soit `16` dans les commandes du projet. Les dictionnaires disponibles sont expliqués dans les [Annexes](Annexes).
 
 ```bash
 poetry run python - <<'PY'
 import cv2
 
-dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_ARUCO_ORIGINAL)
 board = cv2.aruco.GridBoard((4, 5), 0.03, 0.01, dictionary)
 image = board.generateImage((750, 950), marginSize=0, borderBits=1)
 image = cv2.copyMakeBorder(image, 50, 50, 50, 50, cv2.BORDER_CONSTANT, value=255)
 if not cv2.imwrite("mire-calibration.png", image):
-    raise RuntimeError("Échec de sauvegarde de la mire")
-print("Mire enregistrée : mire-calibration.png")
+    raise RuntimeError("Impossible d’enregistrer la mire")
+print("Mire enregistrée dans mire-calibration.png")
 PY
 ```
 
-À l’impression, le rectangle comprenant la grille, sans la marge blanche extérieure, doit mesurer **150 × 190 mm**. Mesurer les carrés et les espaces sur le tirage ; ajuster l’échelle d’impression si nécessaire. Fixer la mire à plat sur un support rigide. Le PNG est un résultat local ignoré par `.gitignore`.
+Imprimez le PNG en conservant ses proportions. **Le rectangle de la grille doit mesurer 150 × 190 mm, sans compter la marge blanche extérieure.** Le format en pixels du PNG ne règle pas à lui seul la taille d’impression.
 
-## Lancer la capture
+Mesurez plusieurs côtés de marqueurs et plusieurs espaces sur le tirage. Le côté comprend la bordure noire, sans la marge blanche. Ajustez l’impression si vous ne retrouvez pas les 30 mm et 10 mm attendus, puis fixez la feuille bien à plat. Une feuille courbée ou un tirage redimensionné fausse les dimensions de référence.
 
-Pour une webcam OpenCV :
+Si vous utilisez une autre GridBoard, les paramètres de la commande doivent correspondre à cette grille, y compris son dictionnaire et ses identifiants. La commande construit une grille avec les identifiants successifs à partir de 0 ; elle ne propose pas de liste d’identifiants personnalisée.
+
+## 3. Collecter les images
+
+Pour une webcam, avec l’exemple de mire ci-dessus :
 
 ```bash
-poetry run calibrate_camera -w 4 -hm 5 -l 0.03 -s 0.01 -d 0 \
+poetry run calibrate_camera -w 4 -hm 5 -l 0.03 -s 0.01 -d 16 \
   --cam-id 0 --width 640 --height 480 --fps 25
 ```
 
 Pour une caméra Raspberry Pi :
 
 ```bash
-poetry run calibrate_camera -w 4 -hm 5 -l 0.03 -s 0.01 -d 0 \
+poetry run calibrate_camera -w 4 -hm 5 -l 0.03 -s 0.01 -d 16 \
   --picam --width 640 --height 480 --fps 25
 ```
 
-La fenêtre OpenCV doit être visible et avoir le focus clavier. Une session SSH sans affichage ne suffit pas à cette interface ; aucun drapeau CLI de capture sans interface graphique n’est fourni.
+La résolution `640 × 480` est un exemple. Choisissez celle que vous comptez utiliser pour le suivi, dans les capacités de votre caméra.
 
-1. Présenter la mire entière et vérifier les contours/identifiants dessinés.
-2. Appuyer sur **`c`** pour conserver une image. La capture est ignorée si aucun marqueur n’est détecté.
-3. Varier position dans l’image, distance et inclinaison, en gardant des images nettes et des marqueurs lisibles. Une série d’images quasi identiques renseigne peu sur l’optique.
-4. Appuyer sur **Échap** pour terminer la collecte et calculer la calibration.
-5. Relever le chemin du fichier et le rapport affiché dans le terminal.
+1. Placez la mire face à la caméra. Vérifiez que l’image est nette et que des contours et identifiants apparaissent sur les marqueurs.
+2. Cliquez dans la fenêtre pour lui donner le focus clavier, puis appuyez sur **`c`** pour conserver une image. Le compteur de captures augmente. Sans marqueur détecté, la capture est ignorée.
+3. Déplacez la mire vers les différents coins et le centre de l’image. Faites varier la distance et inclinez-la dans plusieurs directions, en conservant des marqueurs lisibles et sans flou de mouvement.
+4. Constituez une série variée, par exemple une quinzaine à une vingtaine de vues nettes. Gardez autant que possible toute la mire visible.
+5. Appuyez sur **Échap** pour terminer la collecte et lancer le calcul.
 
-Le code ne fixe pas un nombre minimal sérieux de vues : il rejette seulement l’absence de vue exploitable avant d’appeler OpenCV. La réussite numérique ne suffit donc pas à accepter la calibration.
+Le calcul exige **au moins six vues exploitables et distinctes**, avec **au moins quatre marqueurs de la grille par vue**. Les vues presque identiques et celles qui ne contiennent pas assez de marqueurs utiles sont écartées. Le compteur de captures peut donc être supérieur au nombre de vues retenues. Toutes les images doivent avoir la même résolution.
 
-## Référence des options
+Si le terminal indique `Not enough usable frames for calibration`, recommencez en variant davantage les positions et en montrant mieux la mire. Les captures restent en mémoire pendant la session ; cette commande ne crée pas de dossier de photos à reprendre ultérieurement.
 
-| Option | Description | Valeur par défaut |
-| --- | --- | --- |
-| `-w` | Nombre de marqueurs en largeur | Obligatoire |
-| `-hm` | Nombre de marqueurs en hauteur | Obligatoire |
-| `-l` | Côté d’un marqueur en mètres | Obligatoire |
-| `-s` | Espacement entre marqueurs en mètres | Obligatoire |
-| `-d` | Dictionnaire ; utiliser `0` dans le parcours actuel | `16`, actuellement incompatible |
-| `--rs` | Raffinement des détections à partir de la mire | Désactivé |
-| `--zt` | Fixer la distorsion tangentielle à zéro | Désactivé |
-| `--pc` | Fixer le point principal pendant la calibration | Désactivé |
-| `-a` | Fixer le rapport `fx/fy` | Non fixé |
-| `--picam` | Utiliser Picamera2 | Désactivé |
-| `--cam-id` | Index OpenCV | `0` |
-| `--width`, `--height` | Résolution demandée | `640`, `480` |
-| `--fps` | Cadence demandée | `30` |
-| `-h`, `--help` | Afficher l’aide | — |
+## 4. Lire et conserver le résultat
 
-Les options de contraintes optiques sont facultatives ; les activer seulement si elles correspondent au modèle de caméra. La CLI de calibration n’a ni argument de configuration JSON ni option `--gz-simulation`.
-
-## Résultats et formats
-
-Le [service de calibration](../src/application/camera_calibration_service.py) enchaîne collecte, calcul et sauvegarde. Le [repository](../src/infrastructure/persistence/calibration_repository.py) écrit, dans le dossier de travail courant :
+Le terminal affiche un rapport et le chemin d’un fichier de ce type :
 
 ```text
-calibration_results/calibration_AAAA-MM-JJ_HH-MM-SS.npz
+calibration_results/calibration_AAAA-MM-JJ_HH-MM-SS_microsecondes.npz
 ```
 
-Le rapport terminal contient la date, la résolution, les matrices, le rapport d’aspect éventuel et l’erreur de reprojection. Le NPZ ne conserve pas tous ces éléments : archiver aussi le rapport terminal dans la fiche d’essai.
+Ce dossier est créé dans le répertoire depuis lequel vous avez lancé la commande, ici `~/autolander`.
 
-| Format | Clés chargées |
+| Résultat | Comment le lire |
 | --- | --- |
-| NPZ | `camera_matrix`, `camera_distortion_matrix` ou `dist_coeffs`, `camera_width` ou `width`, `camera_height` ou `height` |
-| YAML OpenCV | `camera_matrix`, `dist_coeffs`, `resolution_width`, `resolution_height` |
+| `Image size` | Résolution réellement utilisée pour les images de calibration. |
+| `Camera matrix (K)` | Paramètres qui relient les coordonnées de l’image à la géométrie de la caméra. |
+| `Distortion coefficients (D)` | Paramètres du modèle de déformation de l’objectif. |
+| `Average reprojection error` | Écart de reprojection rapporté par OpenCV, exprimé en pixels. Une valeur plus faible indique un meilleur ajustement aux images collectées. |
+| `Aspect ratio` | Rapport `fx/fy` imposé, uniquement si vous avez utilisé l’option `-a`. |
 
-La sortie NPZ écrit les deux variantes de noms pour les dimensions et la distorsion. Utiliser une extension `.npz` en minuscules ; le chargeur distingue cette extension exactement et traite les autres cas comme du YAML OpenCV. Un YAML ROS `CameraInfo` n’est pas directement ce format.
+Le README du projet propose une erreur de reprojection **au plus égale à 1 pixel** comme repère. Ce n’est pas une garantie de précision d’atterrissage : des vues peu variées peuvent donner un bon score tout en décrivant mal la caméra. Une erreur élevée invite à revoir la netteté, les dimensions de la mire, sa planéité et la diversité des vues.
 
-Le [YAML inclus](../calibration_results/pi_camera_calibration.yaml) indique `640 × 480` et une erreur d’environ `0,258 px`. Ce résultat concerne uniquement sa calibration d’origine. Le README propose comme repère une erreur ≤ 1 px ; cela ne garantit pas une précision d’atterrissage.
+Le fichier NPZ contient les matrices, les dimensions, la date, l’erreur et le rapport d’aspect éventuel. Conservez aussi une note avec la caméra, l’objectif, la mise au point, la mire utilisée et les conditions de collecte. Les structures NPZ et YAML prises en charge sont décrites dans les [Annexes](Annexes).
 
-## Accepter et utiliser une calibration
+## 5. Utiliser la calibration dans AUTOLANDER
 
-Mettre `camera.calibration_filepath` à jour, puis faire le [contrôle de chargement](Configuration.md#vérifier-un-fichier-sans-connecter-de-matériel). Avec une cible de taille connue, comparer ensuite la profondeur et les déplacements latéraux estimés à des mesures physiques, au centre et sur les côtés de l’image.
+Dans votre fichier JSON, remplacez `camera.calibration_filepath` par le chemin du NPZ créé. Par exemple, si le JSON se trouve directement dans `~/autolander` :
 
-Consigner la résolution réellement obtenue, le montage optique, l’erreur et les écarts mesurés. Pour une caméra virtuelle, consulter la section [calibration simulée](Simulation.md#calibration-de-la-caméra-simulée).
+```json
+"calibration_filepath": "calibration_results/calibration_AAAA-MM-JJ_HH-MM-SS_microsecondes.npz"
+```
+
+Remplacez ce nom illustratif par le vrai nom du fichier. **Un chemin relatif est calculé à partir du dossier contenant le JSON.** Si vous rangez le JSON ailleurs, adaptez le chemin ou utilisez un chemin absolu.
+
+Lors du suivi, AUTOLANDER demande à la caméra la résolution enregistrée dans la calibration. Si les images reçues ont une autre taille, le suivi s’arrête avec une erreur. Certaines webcams ne respectent pas toutes les résolutions demandées ; le rapport de calibration et les dimensions réellement capturées font foi.
+
+Avant un essai de vol, placez le marqueur d’atterrissage à plusieurs distances connues. Vérifiez que les distances estimées restent cohérentes, au centre comme sur les côtés de l’image, avec la bonne taille de marqueur dans le JSON. La page [Utilisation réelle](Utilisation-reelle) décrit cette vérification au banc. Pour la caméra virtuelle de Gazebo, suivez la page [Simulation](Simulation).
+
+## Options de la commande
+
+| Option | Rôle | Valeur par défaut |
+| --- | --- | --- |
+| `-w` | Nombre de colonnes de marqueurs. | Obligatoire |
+| `-hm` | Nombre de lignes de marqueurs. | Obligatoire |
+| `-l` | Côté d’un marqueur, en mètres. | Obligatoire |
+| `-s` | Espace entre deux marqueurs, en mètres. | Obligatoire |
+| `-d` | Dictionnaire de la mire, de `0` à `16`. | `16` |
+| `--cam-id` | Index de la webcam OpenCV. | `0` |
+| `--picam` | Utiliser Picamera2. | Désactivé |
+| `--width`, `--height` | Résolution demandée. | `640`, `480` |
+| `--fps` | Cadence demandée. | `30` |
+| `--rs` | Affiner les détections avec la géométrie de la mire. | Désactivé |
+| `--zt` | Imposer une distorsion tangentielle nulle. | Désactivé |
+| `--pc` | Fixer le point principal pendant le calcul. | Désactivé |
+| `-a` | Imposer un rapport `fx/fy`. | Non imposé |
+| `-h`, `--help` | Afficher l’aide. | — |
+
+Pour une première calibration, gardez les contraintes optiques `--zt`, `--pc` et `-a` désactivées, sauf si vous avez une raison liée à votre caméra de les imposer. Cette commande reçoit ses paramètres directement ; elle ne lit pas le JSON d’atterrissage.
