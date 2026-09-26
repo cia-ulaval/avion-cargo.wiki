@@ -2,7 +2,7 @@
 
 Cette page vous accompagne au travers des différentes installations à effectuer, jusqu'à la prise en main d'Autolander pour son développement et pour son utilisation.
 
-> [!DISCLAIMER]
+> [!NOTE]
 > 1. Le développement d'Autolander a été réalisé sur Ubuntu 24.04.4 LTS (aka Ubuntu Noble). Il est possible que certaines étapes diffèrent légèrement sur les autres distributions Linux/Unix-like.
 > 2. Toutes les étapes qui vont suivre n'ont jamais été faites sur Windows ; nous ne sommes donc pas au courant des difficultés propres à ce système. Néanmoins, les liens vers les documentations officielles des outils et dépendances utilisés sont fournis. Si nécessaire, vous pouvez vous y référer.
 > 3. Ce logiciel a été développé pour être embarqué sur un Raspberry Pi 4 Model B et Raspberry Pi 4 Compute. Nous savons qu'il fonctionne tout de même sur un Raspberry Pi 3 Model B.
