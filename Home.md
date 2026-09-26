@@ -21,7 +21,7 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 | Comprendre les dossiers et le fonctionnement du logiciel                    | [Structure du projet](Structure-du-projet)      |
 | Chercher un terme, un dictionnaire ArUco, un réglage ou une documentation  | [Annexes](Annexes)                              |
 
-> [!RECOMMENDATION]
+> [!TIP]
 > Pour une première prise en main, commencez par les installations, puis par l’essai webcam et contrôleur simulé. Vous pouvez passer ensuite à la préparation du Raspberry Pi et aux essais réels.
 
 ## Comment ça fonctionne ?
