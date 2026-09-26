@@ -11,7 +11,31 @@ Vous pouvez faire une simulation partielle (Votre webcam + ArduPilot SITL) ou un
 
 **SITL** signifie *Software In The Loop* : le logiciel du contrôleur de vol s'exécute sur votre ordinateur. **Gazebo** calcule la scène et la physique, tandis que **ROS 2** transporte les images jusqu'à AUTOLANDER.
 
-Ces parcours décrivent une préparation sous Ubuntu. Ils ne constituent pas une validation de Windows ou de la future installation sur Raspberry Pi OS. Le dépôt fournit l'adaptateur de caméra ROS 2, mais pas encore un scénario Gazebo complet avec monde, cible et calibration prêts à lancer.
+Ces parcours décrivent une préparation sous Ubuntu. Ils ne constituent pas une validation de Windows ou de la future installation sur Raspberry Pi OS. Le dépôt Autolander fournit maintenant un scénario Gazebo complet dans [`simulation/`](https://github.com/cia-ulaval/avion-cargo/tree/main/simulation) : monde, cible, caméra, paramètres SITL et configuration de lancement. La calibration fournie permet de reprendre l'essai, mais doit être recalculée avant de conclure sur la précision des distances.
+
+## Scénario fourni dans le dépôt
+
+Le parcours recommandé pour une première simulation complète est documenté dans le [guide du scénario](https://github.com/cia-ulaval/avion-cargo/blob/main/simulation/README.md). Il reprend les quatre terminaux utilisés pendant l'essai :
+
+1. ArduPilot SITL avec `-D`, le modèle `JSON` et `simulation/config/gazebo-iris-gimbal.parm` ;
+2. Gazebo avec `simulation/worlds/iris_runway_aruco.sdf`, la cible ArUco et les chemins `GZ_SIM_*` ;
+3. le pont `ros_gz_image` vers le topic de la caméra ;
+4. Autolander avec `simulation/config/autolanding_config.json` et `--gz-simulation`.
+
+Depuis la racine du dépôt Autolander, le lancement final est :
+
+```bash
+source /opt/ros/jazzy/setup.zsh  # ou setup.bash sous Bash
+poetry run precision_landing simulation/config/autolanding_config.json --gz-simulation
+```
+
+Avant cette commande, vérifiez que SITL répond, que Gazebo est en lecture et que `ros2 topic hz` reçoit régulièrement des images. Le topic attendu est :
+
+```text
+/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image
+```
+
+Le fichier de configuration utilise le port MAVLink UDP `14550`, la cible d'identifiant `29` du dictionnaire `16` et un côté de `0.896` m. Si votre monde, votre port ou votre cible diffère, adaptez le JSON et le topic ensemble.
 
 ## Préparation commune
 
@@ -143,9 +167,9 @@ export GZ_SIM_RESOURCE_PATH="$HOME/ardupilot_gazebo/models:$HOME/ardupilot_gazeb
 
 Ces variables sont à remettre dans un nouveau terminal, ou à conserver dans votre configuration de shell. Vérifiez d'abord que l'exemple Iris fonctionne avec SITL selon le [guide ArduPilot/Gazebo](https://ardupilot.org/dev/docs/sitl-with-gazebo.html#iris-quadcopter).
 
-### 3. Préparer une scène d'atterrissage
+### 3. Préparer une scène personnalisée
 
-Le monde `iris_runway.sdf` provient du plugin ArduPilot, pas d'AUTOLANDER. Il constitue un point de départ. Pour un essai de vision, vous devez encore préparer et conserver une copie de ce monde et de ses modèles :
+Le scénario versionné est déjà prêt dans le dépôt Autolander. Pour le lancer, utilisez le [guide des quatre terminaux](https://github.com/cia-ulaval/avion-cargo/blob/main/simulation/README.md) et passez directement à la section consacrée à l'atterrissage simulé. Les étapes ci-dessous servent uniquement à créer une autre scène :
 
 1. Orientez la caméra virtuelle vers le sol et fixez son orientation par rapport au véhicule. Relevez sa résolution, son champ de vision et sa position.
 2. Ajoutez au sol une cible ArUco de taille connue, avec le même dictionnaire et le même ID que le JSON.
@@ -202,7 +226,7 @@ PY
 
 Adaptez les valeurs aux paramètres réels du capteur virtuel. Changer sa résolution ou son zoom sans mettre à jour la calibration fausse les distances. La commande `calibrate_camera` du projet ne propose pas de capture Gazebo directe.
 
-### 5. Préparer le JSON Gazebo
+### 5. Préparer le JSON d'une scène personnalisée
 
 Dans `~/autolander`, copiez le JSON du premier parcours sous le nom `gazebo-sitl.json`. Dans ce nouveau fichier :
 
