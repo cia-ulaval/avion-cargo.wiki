@@ -19,6 +19,7 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 | Relier le Raspberry Pi au contrôleur, démarrer par SSH et suivre un essai | [Utilisation réelle](Utilisation-reelle)       |
 | Retrouver les points à vérifier avant et pendant l’utilisation           | [Résumé](Resume)                              |
 | Comprendre les dossiers et le fonctionnement du logiciel                    | [Structure du projet](Structure-du-projet)      |
+| Gérer les dépendances, lancer les commandes, formater et tester le code | [Commandes pour développeurs](Commandes-pour-developpeurs) |
 | Chercher un terme, un dictionnaire ArUco, un réglage ou une documentation  | [Annexes](Annexes)                              |
 
 > [!TIP]

@@ -97,7 +97,7 @@ Ce dossier est créé dans le répertoire depuis lequel vous avez lancé la comm
 | `Average reprojection error` | Écart de reprojection rapporté par OpenCV, exprimé en pixels. Une valeur plus faible indique un meilleur ajustement aux images collectées. |
 | `Aspect ratio` | Rapport `fx/fy` imposé, uniquement si vous avez utilisé l’option `-a`. |
 
-Le README du projet propose une erreur de reprojection **au plus égale à 1 pixel** comme repère. Ce n’est pas une garantie de précision d’atterrissage : des vues peu variées peuvent donner un bon score tout en décrivant mal la caméra. Une erreur élevée invite à revoir la netteté, les dimensions de la mire, sa planéité et la diversité des vues.
+Une erreur de reprojection **au plus égale à 1 pixel** sert de repère pour le projet. Ce n’est pas une garantie de précision d’atterrissage : des vues peu variées peuvent donner un bon score tout en décrivant mal la caméra. Une erreur élevée invite à revoir la netteté, les dimensions de la mire, sa planéité et la diversité des vues.
 
 Le fichier NPZ contient les matrices, les dimensions, la date, l’erreur et le rapport d’aspect éventuel. Conservez aussi une note avec la caméra, l’objectif, la mise au point, la mire utilisée et les conditions de collecte. Les structures NPZ et YAML prises en charge sont décrites dans les [Annexes](Annexes).
 

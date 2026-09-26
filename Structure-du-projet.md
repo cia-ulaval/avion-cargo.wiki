@@ -1,6 +1,6 @@
 # Structure du projet
 
-[Accueil](Home) · [Annexes](Annexes) · [Comment commencer ?](Comment-commencer-%3F)
+[Accueil](Home) · [Annexes](Annexes) · [Comment commencer ?](Comment-commencer-%3F) · [Commandes pour développeurs](Commandes-pour-developpeurs)
 
 Cette page explique où se trouvent les éléments du projet et comment ils travaillent ensemble. Pour utiliser Autolander, les deux commandes à connaître sont `calibrate_camera` et `precision_landing`. Pour modifier le logiciel, le point de départ est le dossier `src/`.
 
