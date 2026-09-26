@@ -2,31 +2,22 @@
 
 La simulation permet de comprendre le fonctionnement d'AUTOLANDER, de régler la détection et de vérifier les échanges avec ArduPilot avant de préparer le drone. Vous pouvez répéter un essai, déplacer la cible, la masquer et comparer les résultats sans faire voler le matériel.
 
-Deux parcours sont proposés. Commencez par la webcam si vous voulez voir rapidement une cible détectée et une télémétrie de véhicule simulé.
+Vous pouvez faire une simulation partielle (Votre webcam + ArduPilot SITL) ou une simulation complète.
 
-| Parcours | Ce qu'il faut | Ce que l'on peut vérifier |
-| --- | --- | --- |
-| Webcam + ArduPilot SITL | Ubuntu, AUTOLANDER installé, webcam calibrée, cible imprimée et SITL | Détection, distances, vidéo web et messages MAVLink |
+| Parcours                        | Ce qu'il faut                                                                    | Ce que l'on peut vérifier                                                                 |
+| ------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Webcam + ArduPilot SITL         | Ubuntu, AUTOLANDER installé, webcam calibrée, cible imprimée et SITL          | Détection, distances, vidéo web et messages MAVLink                                      |
 | Gazebo + ArduPilot SITL + ROS 2 | Les outils précédents sans la webcam, un monde avec caméra virtuelle et cible | La chaîne de vision dans une scène dont les mouvements suivent ceux du véhicule simulé |
 
 **SITL** signifie *Software In The Loop* : le logiciel du contrôleur de vol s'exécute sur votre ordinateur. **Gazebo** calcule la scène et la physique, tandis que **ROS 2** transporte les images jusqu'à AUTOLANDER.
 
 Ces parcours décrivent une préparation sous Ubuntu. Ils ne constituent pas une validation de Windows ou de la future installation sur Raspberry Pi OS. Le dépôt fournit l'adaptateur de caméra ROS 2, mais pas encore un scénario Gazebo complet avec monde, cible et calibration prêts à lancer.
 
-## Préparation commune : installer ArduPilot SITL
+## Préparation commune
 
-Terminez d'abord l'[installation d'AUTOLANDER](Installation). Ouvrez ensuite un terminal qui n'utilise pas l'environnement virtuel d'AUTOLANDER et récupérez ArduPilot dans un dossier séparé :
+Terminez d'abord les [installations d&#39;Autolander et des prérequis de simulation](Comment-commencer-%3F#installations-des-prérequis-pour-faire-de-la-simulation). Pour le parcours webcam, ArduPilot SITL suffit en plus d'Autolander. Pour le parcours avec caméra virtuelle, installez aussi ROS 2 Jazzy, Gazebo Harmonic et le plugin ArduPilot.
 
-```bash
-cd ~
-git clone --recurse-submodules https://github.com/ArduPilot/ardupilot.git ardupilot
-cd ~/ardupilot
-Tools/environment_install/install-prereqs-ubuntu.sh -y
-```
-
-Ce script installe les outils nécessaires à ArduPilot, dont MAVProxy, le terminal de commande utilisé dans la suite. Terminez la préparation de l'environnement indiquée par le script, puis ouvrez un nouveau terminal. Sous Bash, le [guide officiel de préparation Linux](https://ardupilot.org/dev/docs/building-setup-linux.html) indique également de recharger `~/.profile` avec `source ~/.profile`.
-
-La première exécution de `sim_vehicle.py` compile le simulateur et peut prendre du temps. En cas d'erreur de compilation, terminez d'abord le [premier démarrage SITL](https://ardupilot.org/dev/docs/setting-up-sitl-on-linux.html) avant de lancer AUTOLANDER.
+Le script d'installation d'ArduPilot peut activer son propre environnement Python à l'ouverture d'un terminal. Dans les terminaux réservés à AUTOLANDER, quittez cet environnement avec `deactivate` s'il est actif, avant d'utiliser Poetry.
 
 ## Parcours 1 — Webcam et contrôleur simulé
 
@@ -77,6 +68,7 @@ Remplacez `calibration_results/webcam.npz` par le chemin de votre résultat de c
 Dans un premier terminal :
 
 ```bash
+source ~/venv-ardupilot/bin/activate
 cd ~/ardupilot
 ./Tools/autotest/sim_vehicle.py -v ArduCopter -f quad --console --map
 ```
@@ -125,18 +117,9 @@ flowchart LR
 
 L'option `--gz-simulation` demande à AUTOLANDER d'utiliser des images ROS 2. Elle ne démarre ni Gazebo, ni SITL, ni le pont, et ne modifie pas la connexion MAVLink définie dans le JSON.
 
-### 1. Installer une combinaison compatible
+### 1. Préparer les terminaux ROS 2
 
-Pour une nouvelle installation, le parcours décrit ici utilise **Ubuntu 24.04, son Python 3.12, ROS 2 Jazzy et Gazebo Harmonic**. Cette association suit les [compatibilités ROS/Gazebo](https://gazebosim.org/docs/harmonic/ros_installation/). Elle sert de base de préparation ; le projet ne fournit pas encore de validation complète d'un scénario d'atterrissage pour cette combinaison.
-
-1. Suivez l'[installation de ROS 2 Jazzy sur Ubuntu](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html), notamment la préparation des dépôts de paquets. Le paquet `ros-jazzy-ros-base` suffit pour les communications ; `ros-jazzy-desktop` ajoute les outils graphiques.
-2. Installez Gazebo Harmonic et ses bibliothèques de développement en suivant l'[installation officielle de Gazebo](https://gazebosim.org/docs/harmonic/install_ubuntu/). La compilation du plugin ci-dessous utilise les paquets `libgz-sim8-dev` du dépôt Gazebo.
-3. Une fois les dépôts ROS configurés, installez le pont d'images :
-
-```bash
-sudo apt update
-sudo apt install ros-jazzy-ros-gz-bridge
-```
+Le parcours utilise **Ubuntu 24.04, son Python 3.12, ROS 2 Jazzy et Gazebo Harmonic**. Leur installation et les vérifications sont regroupées dans [Comment commencer ?](Comment-commencer-%3F#installations-des-prérequis-pour-faire-de-la-simulation).
 
 Dans chaque terminal qui utilise ROS 2, chargez son environnement :
 
@@ -147,31 +130,9 @@ source /opt/ros/jazzy/setup.bash
 
 Sous Zsh, utilisez `source /opt/ros/jazzy/setup.zsh`. Si vous avez compilé des paquets ROS dans un workspace supplémentaire, chargez aussi son fichier `install/setup.bash` ou `install/setup.zsh`.
 
-Vérifiez ensuite les outils et le Python qui lancera AUTOLANDER :
+### 2. Charger le plugin ArduPilot pour Gazebo
 
-```bash
-cd ~/autolander
-poetry run python --version
-poetry run python -c 'import rclpy; from sensor_msgs.msg import Image; print("Images ROS 2 disponibles")'
-ros2 pkg prefix ros_gz_bridge
-gz sim -v4 -r shapes.sdf
-```
-
-La dernière commande doit ouvrir un monde de démonstration ; fermez-le avant la suite. Si les imports Python échouent, vérifiez que l'environnement Poetry a été créé avec le Python système 3.12 et que ROS 2 a été chargé dans ce même terminal. Voir [Installation](Installation).
-
-### 2. Installer le plugin ArduPilot pour Gazebo
-
-Le plugin relie la physique de Gazebo à SITL. Suivez son [guide officiel d'installation](https://github.com/ArduPilot/ardupilot_gazebo#installation). Pour Harmonic, après installation du dépôt Gazebo :
-
-```bash
-sudo apt install cmake build-essential libgz-sim8-dev rapidjson-dev libopencv-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl
-cd ~
-git clone https://github.com/ArduPilot/ardupilot_gazebo.git ardupilot_gazebo
-cd ~/ardupilot_gazebo
-export GZ_VERSION=harmonic
-cmake -S . -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
-cmake --build build -j2
-```
+Le plugin relie la physique de Gazebo à SITL. Après l'avoir compilé comme indiqué dans [Comment commencer ?](Comment-commencer-%3F#4-installer-le-plugin-ardupilot-pour-gazebo), chargez ses chemins à chaque session.
 
 Dans le terminal qui lancera Gazebo, indiquez où trouver les modèles et le plugin :
 
@@ -270,6 +231,7 @@ Si vous avez enregistré la scène adaptée sous un autre nom, remplacez `iris_r
 Dans un autre terminal, démarrez le contrôleur :
 
 ```bash
+source ~/venv-ardupilot/bin/activate
 cd ~/ardupilot
 ./Tools/autotest/sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console --map
 ```
@@ -336,7 +298,7 @@ Redémarrez SITL pour exposer les paramètres, rétablissez si nécessaire la so
 param set PLND_TYPE 1
 ```
 
-La valeur `1` fait utiliser les mesures MAVLink envoyées par AUTOLANDER. Les sources Gazebo ou SITL internes d'ArduPilot ne testent pas cette chaîne de vision. Consultez les [réglages officiels de l'atterrissage de précision](https://ardupilot.org/copter/docs/precision-landing-and-loiter.html) pour le comportement attendu en cas de perte de cible, notamment `PLND_STRICT`, et vérifiez la configuration du montage dans les [Annexes](Annexes).
+La valeur `1` fait utiliser les mesures MAVLink envoyées par AUTOLANDER. Les sources Gazebo ou SITL internes d'ArduPilot ne testent pas cette chaîne de vision. Consultez les [réglages officiels de l&#39;atterrissage de précision](https://ardupilot.org/copter/docs/precision-landing-and-loiter.html) pour le comportement attendu en cas de perte de cible, notamment `PLND_STRICT`, et vérifiez la configuration du montage dans les [Annexes](Annexes).
 
 Après un redémarrage du contrôleur ou du monde, relancez AUTOLANDER et vérifiez de nouveau vidéo, détection et télémétrie. Pour un scénario **uniquement simulé**, lorsque l'état de SITL permet l'armement, les commandes MAVProxy suivantes placent le véhicule en vol guidé :
 
@@ -356,14 +318,14 @@ L'armement, le décollage et le choix du mode appartiennent à MAVProxy ou à la
 
 ## Que vérifier et conserver après un essai ?
 
-| Essai | Observation attendue |
-| --- | --- |
-| Cible centrée à une distance connue | Distance cohérente et décalages proches de zéro |
-| Déplacement du véhicule ou de la cible sur chaque axe | Signes des décalages cohérents avec le montage décrit |
-| Mauvais ID ou mauvais dictionnaire | La mauvaise cible n'est pas suivie |
-| Cible masquée puis retrouvée | Passage à `NOT_FOUND`, arrêt des mesures de cible, puis reprise de la détection |
-| Arrêt du pont ou des images | Erreur de caméra après le délai d'attente, arrêt du service ; relancement nécessaire |
-| Descente en LAND | Réception de la cible par ArduPilot et comportement conforme aux paramètres choisis |
+| Essai                                                   | Observation attendue                                                                      |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Cible centrée à une distance connue                   | Distance cohérente et décalages proches de zéro                                        |
+| Déplacement du véhicule ou de la cible sur chaque axe | Signes des décalages cohérents avec le montage décrit                                  |
+| Mauvais ID ou mauvais dictionnaire                      | La mauvaise cible n'est pas suivie                                                        |
+| Cible masquée puis retrouvée                          | Passage à`NOT_FOUND`, arrêt des mesures de cible, puis reprise de la détection       |
+| Arrêt du pont ou des images                            | Erreur de caméra après le délai d'attente, arrêt du service ; relancement nécessaire |
+| Descente en LAND                                        | Réception de la cible par ArduPilot et comportement conforme aux paramètres choisis     |
 
 Conservez le JSON, la calibration, le monde et les modèles utilisés, les versions d'ArduPilot/ROS/Gazebo, les réglages `PLND_*`, les journaux et le résultat observé. Cela permet de refaire le même essai après une modification.
 

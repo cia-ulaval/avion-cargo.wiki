@@ -2,7 +2,7 @@
 
 [Accueil](Home) · [Utilisation réelle](Utilisation-reelle) · [Simulation](Simulation)
 
-Cette page sert de rappel avant et pendant un essai. Pour une première utilisation, suivez d’abord les guides d’[installation](Installation), de [calibration](Calibration-camera) et d’[utilisation réelle](Utilisation-reelle).
+Cette page sert de rappel avant et pendant un essai. Pour une première utilisation, suivez d’abord les guides d’[installation](Comment-commencer-%3F), de [calibration](Calibration-camera) et d’[utilisation réelle](Utilisation-reelle).
 
 ## Avant le premier essai
 

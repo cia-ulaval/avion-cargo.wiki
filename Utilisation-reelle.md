@@ -1,6 +1,6 @@
 # Utilisation réelle
 
-[Accueil](Home) · [Installation](Installation) · [Calibration de la caméra](Calibration-camera) · [Résumé](Resume)
+[Accueil](Home) · [Comment commencer ?](Comment-commencer-%3F) · [Calibration de la caméra](Calibration-camera) · [Résumé](Resume)
 
 Cette page accompagne la préparation d’un Raspberry Pi embarqué, sa connexion au contrôleur de vol et l’utilisation d’Autolander depuis le sol. L’environnement de développement actuel est Ubuntu ; **Raspberry Pi OS est la plateforme embarquée visée**. Les étapes matérielles restent à vérifier sur le Pi, la caméra et le contrôleur effectivement choisis.
 
@@ -10,7 +10,7 @@ Autolander observe la cible et transmet sa position. Le pilote ou la mission du 
 
 | Élément | Ce qu’il faut préparer |
 | --- | --- |
-| Raspberry Pi | Raspberry Pi OS, stockage, alimentation adaptée et installation Python décrite dans [Installation](Installation). |
+| Raspberry Pi | Raspberry Pi OS, stockage, alimentation adaptée et installation Python décrite dans [Comment commencer ?](Comment-commencer-%3F). |
 | Caméra | Caméra CSI compatible Picamera2 avec la bonne nappe, ou webcam USB compatible OpenCV ; fixation rigide et vue dégagée vers le sol. |
 | Contrôleur de vol | Firmware prenant en charge les mesures de précision MAVLink. Les paramètres ci-dessous concernent ArduCopter ; une intégration QuadPlane ou autre firmware demande sa propre procédure. |
 | Liaison Pi–contrôleur | UART aux niveaux compatibles ou câble USB de données, selon les ports disponibles. |
@@ -39,7 +39,7 @@ Sur le Pi, `hostname -I` affiche ses adresses réseau. Depuis le poste au sol, e
 ssh UTILISATEUR@ADRESSE_DU_PI
 ```
 
-Dans cette session, suivez [Installation](Installation) pour préparer `~/autolander`, Poetry et les dépendances caméra. Toutes les commandes Autolander de la suite se lancent **sur le Pi**, dans ce dossier.
+Dans cette session, suivez [Comment commencer ?](Comment-commencer-%3F) pour préparer `~/autolander`, Poetry et les dépendances caméra. Toutes les commandes Autolander de la suite se lancent **sur le Pi**, dans ce dossier.
 
 Pour garder une session de travail malgré une coupure SSH, installez `tmux` sur le Pi :
 

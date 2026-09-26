@@ -1,6 +1,6 @@
 # Annexes
 
-[Accueil](Home) · [Installation](Installation) · [Calibration de la caméra](Calibration-camera)
+[Accueil](Home) · [Comment commencer ?](Comment-commencer-%3F) · [Calibration de la caméra](Calibration-camera)
 
 Cette page sert de référence quand vous préparez une configuration, cherchez le sens d’un terme ou voulez approfondir un point. Pour suivre une procédure complète, partez de [Simulation](Simulation) ou d’[Utilisation réelle](Utilisation-reelle).
 
@@ -350,4 +350,4 @@ La connexion au navigateur et celle au contrôleur sont deux états distincts. L
 | Configurer l’atterrissage de précision | [ArduCopter Precision Landing and Loiter](https://ardupilot.org/copter/docs/precision-landing-and-loiter.html). |
 | Examiner le message de cible | [MAVLink Landing Target Protocol](https://mavlink.io/en/services/landing_target.html). |
 
-Les versions et commandes d’installation retenues pour ce projet sont dans [Installation](Installation) et [Simulation](Simulation). Gardez la page [Résumé](Resume) à portée de main pendant les essais.
+Les versions et commandes d’installation retenues pour ce projet sont dans [Comment commencer ?](Comment-commencer-%3F). Pour utiliser le simulateur, suivez [Simulation](Simulation). Gardez la page [Résumé](Resume) à portée de main pendant les essais.

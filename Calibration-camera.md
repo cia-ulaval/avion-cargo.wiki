@@ -6,7 +6,7 @@ Faites cette opération avant la première utilisation, puis à nouveau si vous 
 
 ## 1. Préparer la caméra et le poste de travail
 
-Terminez d’abord l’[installation du projet](Installation). Il vous faut une caméra fonctionnelle, une imprimante, une règle précise et un support rigide pour la mire. Cette procédure fonctionne avec une webcam prise en charge par OpenCV ou, sur Raspberry Pi, une caméra prise en charge par Picamera2.
+Terminez d’abord l’[installation du projet](Comment-commencer-%3F). Il vous faut une caméra fonctionnelle, une imprimante, une règle précise et un support rigide pour la mire. Cette procédure fonctionne avec une webcam prise en charge par OpenCV ou, sur Raspberry Pi, une caméra prise en charge par Picamera2.
 
 Le programme ouvre une fenêtre et attend des touches du clavier. Lancez-le depuis un bureau graphique ; sur le Pi, prévoyez un écran et un clavier ou une session graphique distante fonctionnelle. Une connexion SSH en mode texte suffit pour faire tourner AUTOLANDER, mais pas pour cette collecte interactive.
 
