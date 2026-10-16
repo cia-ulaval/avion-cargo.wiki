@@ -97,7 +97,7 @@ La simulation peut être configurée à l’aide de variables d’environnement.
 
 | Description | Variable | Valeur par défaut |
 |---|---|---|
-| Fichier du monde Gazebo à charger. | `AVION_WORLD` | `/workspace/avion-cargo/simulation/worlds/iris_runway_aruco.sdf` |
+| Fichier du monde Gazebo à loader. | `AVION_WORLD` | `/workspace/avion-cargo/simulation/worlds/iris_runway_aruco.sdf` |
 | Type de véhicule ArduPilot. | `AVION_SITL_VEHICLE` | `ArduCopter` |
 | Configuration de la frame ArduPilot SITL. | `AVION_SITL_FRAME` | `JSON` |
 | Fichier de paramètres SITL supplémentaire. Définissez une chaîne vide pour le désactiver. | `AVION_SITL_PARAM_FILE` | `/workspace/avion-cargo/simulation/config/gazebo-iris-gimbal.parm` |
