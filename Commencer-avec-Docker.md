@@ -102,7 +102,7 @@ La simulation peut être configurée à l’aide de variables d’environnement.
 | Configuration du format utilisé par SITL. | `AVION_SITL_FRAME` | `JSON` |
 | Fichier de paramètres SITL supplémentaire. Définissez une string vide pour le désactiver. | `AVION_SITL_PARAM_FILE` | `/workspace/avion-cargo/simulation/config/gazebo-iris-gimbal.parm` |
 | Topic d’image de la caméra Gazebo broadcasté à ROS 2. | `AVION_IMAGE_TOPIC` | `/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image` |
-| Fichier de configuration d’Autolander, relatif à la root du repo (sauf si un chemin absolu est passé). | `AVION_AUTOLANDER_CONFIG` | `simulation/config/autolanding_config.json` |
+| Fichier de configuration d’Autolander, relatif à la root du repo (sauf si c'est un chemin absolu). | `AVION_AUTOLANDER_CONFIG` | `simulation/config/autolanding_config.json` |
 
 Définissez les variables dans votre propre fichier de configuration YAML, sous `services:dev:environment:`, et utilisez ce fichier lors de l’exécution de `compose up` pour modifier leurs valeurs dans le container :
 
