@@ -49,7 +49,7 @@ Les deux options nécessitent l’installation de [NVidia Container Toolkit](htt
 
 ## X11 forwarding
 
-Avant de lancer quoi que ce soit dans le container, démarrez le X11 listener sur l’**host** qui détient la session graphique :
+Avant de lancer quoi que ce soit dans le container, lancez le X11 listener sur l’**host** qui détient la session graphique :
 
 ```bash
 chmod +x scripts/listen-x11.sh
