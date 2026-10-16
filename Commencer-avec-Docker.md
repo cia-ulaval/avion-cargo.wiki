@@ -77,7 +77,7 @@ chmod +x scripts/launch-simulation.sh
 ./scripts/launch-simulation.sh
 ```
 
-Ça démarre le container s'il n'est pas déjà en train de rouler, ça lance `avion-sitl` directement dans le terminal et ça démarre des processus en arrière-plan :
+Ça démarre le container s'il n'est pas déjà en train de rouler, ça lance `avion-sitl` directement dans le terminal et ça lance des processus en arrière-plan :
 
 1. `avion-autolander`
 2. `avion-gazebo`
