@@ -14,6 +14,7 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 | Vous voulez…                                                               | Page à consulter                              |
 | --------------------------------------------------------------------------- | ---------------------------------------------- |
 | Préparer l’ordinateur et installer les dépendances                       | [Comment commencer ?](Comment-commencer-%3F)    |
+| Installer les dépendances de simulation via Docker                       | [Commencer avec Docker](Commencer avec Docker) |
 | Faire des essais sur ordinateur, avec une webcam ou Gazebo                  | [Simulation](Simulation)                        |
 | Comprendre la calibration et calibrer votre caméra                         | [Calibration de la caméra](Calibration-camera) |
 | Relier le Raspberry Pi au contrôleur, démarrer par SSH et suivre un essai | [Utilisation réelle](Utilisation-reelle)       |
