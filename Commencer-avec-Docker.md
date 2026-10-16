@@ -115,7 +115,7 @@ services:
       AVION_AUTOLANDER_CONFIG: simulation/config/my_config.json
 ```
 
-### Lancer les scripts pour la simulation manuellement
+### Lancer manuellement les services pour la simulation
 
 Si vous voulez lancer les scripts de simulation manuellement, assurez-vous d’abord que le container roule avec un `compose up`. 
 
