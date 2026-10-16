@@ -89,7 +89,7 @@ Chaque processus écrit ses logs dans un fichier différent sous `logs/simulatio
 
 Lorsque les services de simulation sont en cours d’exécution, ouvrez <http://127.0.0.1:8085/>.
 
-À l’intérieur du container, `avion-web-proxy` transfère le trafic de `0.0.0.0:8086` vers `127.0.0.1:8085` d’Autolander.
+À l’intérieur du container, `avion-web-proxy` transfère le trafic d'Autolander de `0.0.0.0:8086` vers `127.0.0.1:8085`. 
 
 ## Configurer la simulation
 
