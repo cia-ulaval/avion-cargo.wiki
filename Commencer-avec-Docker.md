@@ -4,7 +4,7 @@ L'environnement Docker du projet permet d'installer les dépendances nécessaire
 
 ## Prérequis
 
-Sur l’hôte Linux :
+Sur le Linux host :
 
 -   Docker
 -   X11
