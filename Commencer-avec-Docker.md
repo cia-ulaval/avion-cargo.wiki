@@ -100,7 +100,7 @@ La simulation peut être configurée à l’aide de variables d’environnement.
 | Fichier du monde Gazebo à loader. | `AVION_WORLD` | `/workspace/avion-cargo/simulation/worlds/iris_runway_aruco.sdf` |
 | Type de véhicule ArduPilot. | `AVION_SITL_VEHICLE` | `ArduCopter` |
 | Configuration du format utilisé par SITL. | `AVION_SITL_FRAME` | `JSON` |
-| Fichier de paramètres SITL supplémentaire. Définissez une chaîne vide pour le désactiver. | `AVION_SITL_PARAM_FILE` | `/workspace/avion-cargo/simulation/config/gazebo-iris-gimbal.parm` |
+| Fichier de paramètres SITL supplémentaire. Définissez une string vide pour le désactiver. | `AVION_SITL_PARAM_FILE` | `/workspace/avion-cargo/simulation/config/gazebo-iris-gimbal.parm` |
 | Topic d’image de la caméra Gazebo broadcasté à ROS 2. | `AVION_IMAGE_TOPIC` | `/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image` |
 | Fichier de configuration d’Autolander, relatif à la root du repo (sauf si un chemin absolu est passé). | `AVION_AUTOLANDER_CONFIG` | `simulation/config/autolanding_config.json` |
 
