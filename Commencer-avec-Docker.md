@@ -58,7 +58,7 @@ chmod +x scripts/listen-x11.sh
 
 Le script transfère le port TCP 6000 vers le socket X11 de l’hôte. Ça utilise `/tmp/.X11-unix/X1` par défaut. Gardez le terminal ouvert pendant l’utilisation des applications graphiques. Vous pouvez arrêter le listener avec `Ctrl+C`.
 
-Si votre session graphique utilise un autre socket, passez explicitement son chemin :
+Si votre session graphique utilise un autre socket, passez explicitement son path :
 
 ```bash
 ./scripts/listen-x11.sh /tmp/.X11-unix/X0
