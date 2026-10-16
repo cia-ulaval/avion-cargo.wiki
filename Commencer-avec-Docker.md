@@ -117,7 +117,7 @@ services:
 
 ### Lancer manuellement les services pour la simulation
 
-Si vous voulez lancer les scripts de simulation manuellement, assurez-vous d’abord que le container roule avec un `compose up`. 
+Si vous voulez lancer les services manuellement, assurez-vous d’abord que le container roule avec un `compose up`. 
 
 Exécutez chaque commande dans son propre terminal sur l'host, depuis la root du repo :
 
