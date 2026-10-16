@@ -139,7 +139,8 @@ docker compose exec dev avion-image-bridge
 
 ## Arrêter la simulation et le container
 
-Pour arrêter la simulation, juste à faire `Ctrl+C` dans le terminal.
+Si vous utilisez `launch-simulation.sh`, juste à faire `Ctrl+C` dans le terminal.  
+Sinon, faites `ctrl+C` dans chaque terminal. 
 
 Arrêtez le container avec :
 
