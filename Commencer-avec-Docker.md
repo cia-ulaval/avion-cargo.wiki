@@ -19,7 +19,7 @@ docker compose up -d
 docker compose ps
 ```
 
-Pour vérifier les startupblogs du container :
+Pour vérifier les startup logs du container :
 
 ```bash
 docker compose logs -f dev
