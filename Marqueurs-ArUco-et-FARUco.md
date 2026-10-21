@@ -36,7 +36,7 @@ Les presets intégrés proposent deux à cinq niveaux imbriqués : `FRACTAL_2L_6
   "vision": {
     "targeted_marker": {
       "type": "faruco",
-      "length": 1.792,
+      "length": 2.0,
       "fractal_type": "FRACTAL_5L_6"
     }
   }
@@ -125,9 +125,9 @@ Les axes de pose affichés sur la vidéo sont tronqués aux bords de l'image. Ce
 
 ## Cible FARUco du scénario Gazebo
 
-Le scénario utilise `FRACTAL_5L_6`, un côté extérieur de **1,792 m**, le monde `simulation/worlds/iris_runway_faruco.sdf` et la configuration `simulation/config/autolanding_config.json`.
+Le scénario utilise `FRACTAL_5L_6`, un côté extérieur de **2 m**, le monde `simulation/worlds/iris_runway_faruco.sdf` et la configuration `simulation/config/autolanding_config.json`.
 
-La texture `simulation/worlds/markers/faruco.png` mesure 1440 × 1440 pixels. Le marqueur noir occupe 1248 × 1248 pixels, avec une marge blanche native de 96 pixels par côté. Le support Gazebo mesure environ **2,06769 m**, marges comprises, pour obtenir un contour noir de 1,792 m.
+La texture `simulation/worlds/markers/faruco.png` mesure 1440 × 1440 pixels. Le marqueur noir occupe 1248 × 1248 pixels, avec une marge blanche native de 96 pixels par côté. Le support Gazebo mesure environ **2,30769 m**, marges comprises, pour obtenir un contour noir de 2 m.
 
 Pour régénérer cette texture depuis la racine du dépôt :
 
