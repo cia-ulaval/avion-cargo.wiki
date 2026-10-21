@@ -17,6 +17,7 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 | Installer les dépendances de simulation via Docker                       | [Commencer avec Docker](Commencer-avec-Docker) |
 | Faire des essais sur ordinateur, avec une webcam ou Gazebo                  | [Simulation](Simulation)                        |
 | Comprendre la calibration et calibrer votre caméra                         | [Calibration de la caméra](Calibration-camera) |
+| Générer une cible, configurer ArUco ou FARUco et suivre les niveaux internes | [Marqueurs ArUco et FARUco](Marqueurs-ArUco-et-FARUco) |
 | Relier le Raspberry Pi au contrôleur, démarrer par SSH et suivre un essai | [Utilisation réelle](Utilisation-reelle)       |
 | Retrouver les points à vérifier avant et pendant l’utilisation           | [Résumé](Resume)                              |
 | Comprendre les dossiers et le fonctionnement du logiciel                    | [Structure du projet](Structure-du-projet)      |
