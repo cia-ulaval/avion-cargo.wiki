@@ -37,7 +37,6 @@ Les presets intégrés proposent deux à cinq niveaux imbriqués : `FRACTAL_2L_6
     "targeted_marker": {
       "type": "faruco",
       "length": 1.792,
-      "fractal_id": 0,
       "fractal_type": "FRACTAL_5L_6"
     }
   }
@@ -46,7 +45,7 @@ Les presets intégrés proposent deux à cinq niveaux imbriqués : `FRACTAL_2L_6
 
 Ces extraits remplacent la section `vision` d'une configuration complète. La caméra, la calibration, le streaming et MAVLink restent à configurer.
 
-`fractal_id: 0` désigne le motif complet. Le générateur amont ne propose pas d'ID fractal personnalisable. Les IDs renvoyés pendant le suivi désignent les niveaux visibles : de `0` à `4` pour un motif à cinq niveaux. Le preset utilisé pour la génération doit correspondre au preset configuré dans le détecteur.
+Pour FARUco, `type`, `fractal_type` et `length` suffisent : le suivi sélectionne automatiquement les niveaux visibles du motif. Le générateur amont ne propose pas d'ID fractal personnalisable. Les IDs renvoyés pendant le suivi désignent les niveaux visibles : de `0` à `4` pour un motif à cinq niveaux. Le preset utilisé pour la génération doit correspondre au preset configuré dans le détecteur. Les anciennes configurations contenant `fractal_id: 0` restent acceptées pour compatibilité ; ce champ ne sélectionne pas un niveau.
 
 ## Installer le support FARUco
 
