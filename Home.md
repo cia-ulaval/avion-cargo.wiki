@@ -13,9 +13,11 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 
 | Vous voulez…                                                               | Page à consulter                              |
 | --------------------------------------------------------------------------- | ---------------------------------------------- |
+| Découvrir les objectifs, les livrables et les profils recherchés | [Fiche descriptive du projet](Fiche-descriptive-avion-cargo) |
 | Préparer l’ordinateur et installer les dépendances                       | [Comment commencer ?](Comment-commencer-%3F)    |
 | Installer les dépendances de simulation via Docker                       | [Commencer avec Docker](Commencer-avec-Docker) |
 | Faire des essais sur ordinateur, avec une webcam ou Gazebo                  | [Simulation](Simulation)                        |
+| Configurer l’alignement du lacet pendant la descente en QLAND | [Alignement du lacet QLAND](Alignement-du-lacet-QLAND) |
 | Comprendre la calibration et calibrer votre caméra                         | [Calibration de la caméra](Calibration-camera) |
 | Générer une cible, configurer ArUco ou FARUco et suivre les niveaux internes | [Marqueurs ArUco et FARUco](Marqueurs-ArUco-et-FARUco) |
 | Relier le Raspberry Pi au contrôleur, démarrer par SSH et suivre un essai | [Utilisation réelle](Utilisation-reelle)       |
