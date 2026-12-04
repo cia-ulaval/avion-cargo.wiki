@@ -4,6 +4,8 @@ Cette page décrit le diagnostic et la correction du retournement au décollage 
 
 La correction et ses tests sont publiés dans le [commit `8275ff0`](https://github.com/cia-ulaval/avion-cargo/commit/8275ff04f55855aa81ebe53edd5b799fa79882b5), sur la branche `feat/implement-states-of-sm`.
 
+La vérification complémentaire du retour en avion, avec approche, toucher et roulage sur piste, est documentée dans [Atterrissage avion sur piste](Atterrissage-avion-sur-piste).
+
 ## Symptôme et diagnostic
 
 Lors du décollage en mode avion, le modèle restait près du sol, prenait une forte inclinaison et finissait sur le dos. Gazebo pouvait alors répéter :

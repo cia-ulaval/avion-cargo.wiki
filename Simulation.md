@@ -2,6 +2,8 @@
 
 Pour le scénario QuadPlane avec machines à états, consulter aussi [Stabilité du QuadPlane dans Gazebo](Stabilite-du-QuadPlane-dans-Gazebo) : collisions simplifiées, roulement, portance et tests reproductibles de décollage.
 
+Pour le décollage en roulant, le circuit et l'atterrissage conventionnel sur la piste photographiée de Paradise, suivre [Atterrissage avion sur piste](Atterrissage-avion-sur-piste) : mission chargeable, réglages sans assistance VTOL et validation du toucher jusqu'au désarmement.
+
 La simulation permet de comprendre le fonctionnement d'AUTOLANDER, de régler la détection et de vérifier les échanges avec ArduPilot avant de préparer le drone. Vous pouvez répéter un essai, déplacer la cible, la masquer et comparer les résultats sans faire voler le matériel.
 
 Vous pouvez faire une simulation partielle (Votre webcam + ArduPilot SITL) ou une simulation complète.
