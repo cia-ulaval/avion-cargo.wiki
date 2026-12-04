@@ -17,6 +17,7 @@ Ce projet réunit le Club d’Intelligence Artificielle et l’équipe AvionCarg
 | Préparer l’ordinateur et installer les dépendances                       | [Comment commencer ?](Comment-commencer-%3F)    |
 | Installer les dépendances de simulation via Docker                       | [Commencer avec Docker](Commencer-avec-Docker) |
 | Faire des essais sur ordinateur, avec une webcam ou Gazebo                  | [Simulation](Simulation)                        |
+| Comprendre les collisions, le roulement et la stabilité du QuadPlane simulé | [Stabilité du QuadPlane dans Gazebo](Stabilite-du-QuadPlane-dans-Gazebo) |
 | Configurer l’alignement du lacet pendant la descente en QLAND | [Alignement du lacet QLAND](Alignement-du-lacet-QLAND) |
 | Comprendre la calibration et calibrer votre caméra                         | [Calibration de la caméra](Calibration-camera) |
 | Générer une cible, configurer ArUco ou FARUco et suivre les niveaux internes | [Marqueurs ArUco et FARUco](Marqueurs-ArUco-et-FARUco) |

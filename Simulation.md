@@ -1,5 +1,7 @@
 # Simulation
 
+Pour le scénario QuadPlane avec machines à états, consulter aussi [Stabilité du QuadPlane dans Gazebo](Stabilite-du-QuadPlane-dans-Gazebo) : collisions simplifiées, roulement, portance et tests reproductibles de décollage.
+
 La simulation permet de comprendre le fonctionnement d'AUTOLANDER, de régler la détection et de vérifier les échanges avec ArduPilot avant de préparer le drone. Vous pouvez répéter un essai, déplacer la cible, la masquer et comparer les résultats sans faire voler le matériel.
 
 Vous pouvez faire une simulation partielle (Votre webcam + ArduPilot SITL) ou une simulation complète.
