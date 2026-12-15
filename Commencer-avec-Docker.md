@@ -2,6 +2,8 @@
 
 L'environnement Docker du projet permet d'installer les dépendances nécessaires pour démarrer la simulation plus facilement si votre OS n'est pas exactement Ubuntu 24.04 (LTS). 
 
+Pour lancer un essai avec les fichiers Compose du projet, commencez par le [tableau des scénarios de simulation](Scenarios-de-simulation). Il indique le fichier à sélectionner avant de [préparer Docker](Scenarios-de-simulation#préparer-docker).
+
 ## Prérequis
 
 Sur le Linux host :

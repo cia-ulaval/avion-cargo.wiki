@@ -19,27 +19,11 @@ Ces parcours décrivent une préparation sous Ubuntu. Ils ne constituent pas une
 
 ## Scénario fourni dans le dépôt
 
-Le parcours recommandé pour une première simulation complète est documenté dans le [guide du scénario](https://github.com/cia-ulaval/avion-cargo/blob/main/simulation/README.md). Il reprend les quatre terminaux utilisés pendant l'essai :
+Pour lancer un essai avec Docker, choisissez un [scénario de simulation](Scenarios-de-simulation). Le guide indique quel fichier Compose utiliser, quelles commandes saisir dans MAVProxy et comment vérifier le résultat.
 
-1. ArduPilot SITL avec `-D`, le modèle `JSON` et `simulation/config/gazebo-iris-gimbal.parm` ;
-2. Gazebo avec `simulation/worlds/iris_runway_aruco.sdf`, la cible ArUco et les chemins `GZ_SIM_*` ;
-3. le pont `ros_gz_image` vers le topic de la caméra ;
-4. Autolander avec `simulation/config/autolanding_config.json` et `--gz-simulation`.
-
-Depuis la racine du dépôt Autolander, le lancement final est :
-
-```bash
-source /opt/ros/jazzy/setup.zsh  # ou setup.bash sous Bash
-poetry run precision_landing simulation/config/autolanding_config.json --gz-simulation
-```
-
-Avant cette commande, vérifiez que SITL répond, que Gazebo est en lecture et que `ros2 topic hz` reçoit régulièrement des images. Le topic attendu est :
-
-```text
-/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image
-```
-
-Le fichier de configuration utilise le port MAVLink UDP `14550`, la cible d'identifiant `29` du dictionnaire `16` et un côté de `0.896` m. Si votre monde, votre port ou votre cible diffère, adaptez le JSON et le topic ensemble.
+- Pour reproduire l’essai Iris sans Docker, suivez la [procédure à quatre terminaux](Reference-de-simulation#démarrer-avec-quatre-terminaux), puis les [étapes de vol](Scenarios-de-simulation#iris-sur-marqueur).
+- Pour comprendre les réglages ou comparer les circuits de Paradise Field, consultez la [référence de simulation](Reference-de-simulation).
+- Pour retrouver l’origine des modèles, des images et du relief, consultez les [sources et attributions](Sources-de-la-simulation) et la [génération du terrain de Paradise Field](Terrain-de-Paradise-Field).
 
 ## Préparation commune
 
@@ -173,7 +157,7 @@ Ces variables sont à remettre dans un nouveau terminal, ou à conserver dans vo
 
 ### 3. Préparer une scène personnalisée
 
-Le scénario versionné est déjà prêt dans le dépôt Autolander. Pour le lancer, utilisez le [guide des quatre terminaux](https://github.com/cia-ulaval/avion-cargo/blob/main/simulation/README.md) et passez directement à la section consacrée à l'atterrissage simulé. Les étapes ci-dessous servent uniquement à créer une autre scène :
+Pour utiliser la scène Iris fournie, suivez la [procédure à quatre terminaux](Reference-de-simulation#démarrer-avec-quatre-terminaux). Les étapes ci-dessous servent uniquement à créer une autre scène :
 
 1. Orientez la caméra virtuelle vers le sol et fixez son orientation par rapport au véhicule. Relevez sa résolution, son champ de vision et sa position.
 2. Ajoutez au sol une cible ArUco de taille connue, avec le même dictionnaire et le même ID que le JSON.

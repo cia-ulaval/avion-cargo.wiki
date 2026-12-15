@@ -125,9 +125,7 @@ Les axes de pose affichés sur la vidéo sont tronqués aux bords de l'image. Ce
 
 ## Cible FARUco du scénario Gazebo
 
-Le scénario utilise `FRACTAL_5L_6`, un côté extérieur de **2 m**, le monde `simulation/worlds/iris_runway_faruco.sdf` et la configuration `simulation/config/autolanding_config.json`.
-
-La texture `simulation/worlds/markers/faruco.png` mesure 1440 × 1440 pixels. Le marqueur noir occupe 1248 × 1248 pixels, avec une marge blanche native de 96 pixels par côté. Le support Gazebo mesure environ **2,30769 m**, marges comprises, pour obtenir un contour noir de 2 m.
+Les pistes Iris et QuadPlane utilisent le marqueur `FRACTAL_5L_6`. La [référence de simulation](Reference-de-simulation#les-fichiers-de-lessai) donne les dimensions du marqueur et de ses marges, ainsi que les fichiers de configuration associés.
 
 Pour régénérer cette texture depuis la racine du dépôt :
 
@@ -143,19 +141,7 @@ generate_marker(
 PY
 ```
 
-Après avoir préparé SITL, ROS 2, les chemins de ressources Gazebo et le pont d'images selon la page [Simulation](Simulation), lancez le nouveau monde dans le terminal Gazebo :
-
-```bash
-gz sim -v4 -r simulation/worlds/iris_runway_faruco.sdf
-```
-
-Dans le terminal Autolander :
-
-```bash
-poetry run precision_landing simulation/config/autolanding_config.json --gz-simulation
-```
-
-Le nom interne du monde reste `iris_runway`, et le topic caméra reste `/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image`. Pour la procédure complète du scénario versionné, consultez aussi `simulation/README.md` dans la même révision du dépôt que le code installé.
+Pour essayer cette cible avec Iris, suivez le [scénario Docker](Scenarios-de-simulation#iris-sur-marqueur) ou la [procédure à quatre terminaux](Reference-de-simulation#démarrer-avec-quatre-terminaux). Le nom interne du monde reste `iris_runway` et le topic caméra reste `/world/iris_runway/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image`.
 
 ### Vérifications
 
