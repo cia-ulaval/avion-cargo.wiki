@@ -1,6 +1,6 @@
 # Simulation complète d'Autolander
 
-Les commandes et les fichiers de ce guide correspondent à la [révision `c1afcc2` du projet](https://github.com/cia-ulaval/avion-cargo/tree/c1afcc22ee7fb9000ad267645e3ff3e2133e1406).
+Pour la révision `6cd5430`, suivez les [essais sans gestion de mission par le Pi](#essais-sans-gestion-de-mission-par-le-pi). Les scénarios avec transfert automatique et le banc de chronométrage correspondent à la [révision `c1afcc2` du projet](https://github.com/cia-ulaval/avion-cargo/tree/c1afcc22ee7fb9000ad267645e3ff3e2133e1406).
 
 **[Choisir et lancer un scénario de vol](Scenarios-de-simulation)** — commencez par le
 tableau des scénarios pour préparer Docker, charger les paramètres et le plan
@@ -66,6 +66,39 @@ Le guide indique aussi [comment sélectionner le monde Iris ArUco et son détect
 Le diagnostic des retournements au décollage, les collisions simplifiées, le réglage
 des roues et les tests physiques sont documentés dans le
 [guide de stabilité QuadPlane du wiki](Stabilite-du-QuadPlane-dans-Gazebo).
+
+### Essais sans gestion de mission par le Pi
+
+La [révision `6cd5430`](https://github.com/cia-ulaval/avion-cargo/tree/6cd5430a9adc5a3e747b0a710228f83ef31fe8f0) permet de tester le QuadPlane et Iris dans Gazebo, ainsi que le circuit avion de Paradise Field. Le transfert automatique sur la DLZ et le banc de chronométrage des circuits Advanced nécessitent la version avec gestion de mission.
+
+Depuis la racine du dépôt, récupérez les ressources avec `git lfs pull`. Pour lancer Paradise Field, ajoutez au besoin vos fichiers Compose pour l’affichage et le GPU aux deux commandes ci-dessous.
+
+```bash
+docker compose -f compose.yaml -f compose-full-mission.yaml up --build --force-recreate -d dev
+COMPOSE_FILE=compose.yaml:compose-full-mission.yaml bash scripts/launch-simulation.sh
+```
+
+Docker récupère la [révision d’ArduPilot](https://github.com/cia-ulaval/avion-cargo/blob/6cd5430a9adc5a3e747b0a710228f83ef31fe8f0/simulation/versions/ardupilot.version) qui contient l’API de lacet et l’applet `qland_yaw_alignment.lua`. Si le conteneur existant ne contient pas encore FArUco, exécutez `docker compose exec dev poetry install --with dev,faruco`.
+
+- Pour vérifier les applets et le centrage en `QLOITER` et `QLAND`, consultez le [démarrage du tricopter](#démarrer-le-scénario-tricopter).
+- Pour l’atterrissage sur piste, suivez le [circuit avion](Scenarios-de-simulation#circuit-avion) puis le [départ commun](Scenarios-de-simulation#départ-commun) dans MAVProxy.
+- Pour Iris, remplacez `compose-full-mission.yaml` par `compose-autolander-iris.yaml` dans les deux commandes et suivez le [scénario Iris](Scenarios-de-simulation#iris-sur-marqueur). Vous pouvez aussi utiliser [quatre terminaux hors Docker](#démarrer-avec-quatre-terminaux).
+
+Après une modification des ports ou des variables de Compose, arrêtez le lanceur avec `Ctrl+C` et recréez le conteneur. Conservez vos fichiers d’affichage et de GPU dans `COMPOSE_FILE`. Si le lanceur intégré à l’image a changé, ajoutez `--build`.
+
+```bash
+export COMPOSE_FILE=compose.yaml:compose-full-mission.yaml
+docker compose up --force-recreate -d dev
+bash scripts/launch-simulation.sh
+```
+
+Vous pouvez alors connecter [QGroundControl](#qgroundcontrol-sur-lhôte-avec-docker). Pour vérifier la géolocalisation et les instruments puis rejouer le circuit avion, arrêtez le lanceur interactif et gardez le conteneur `dev` actif.
+
+```bash
+docker compose exec -e GAZEBO_SITL_TESTS=1 dev poetry run pytest \
+  tests/vtol/integration/test_gazebo_takeoff.py::test_paradise_geolocation_and_instruments \
+  tests/vtol/integration/test_gazebo_takeoff.py::test_gazebo_fixed_wing_runway_landing -v
+```
 
 ### Paradise Field, Lakeland (Advanced)
 
